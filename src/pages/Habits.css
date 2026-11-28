@@ -1,0 +1,107 @@
+.habits__subtitle {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.habits__form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.habits__form input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.habits__form button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.habits__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.habit__info {
+  flex: 1;
+}
+
+.habit__info h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.habit__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #fb923c;
+}
+
+.habit__days {
+  display: flex;
+  gap: 6px;
+}
+
+.habit__day {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.habit__day:hover {
+  border-color: var(--accent);
+}
+
+.habit__day--done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.habit__day--today {
+  outline: 2px solid var(--text-muted);
+  outline-offset: 2px;
+}
+
+.habit__delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+}
+
+.habit__delete:hover {
+  color: #f87171;
+}
