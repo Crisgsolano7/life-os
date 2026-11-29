@@ -1,0 +1,53 @@
+.calendar__subtitle {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.calendar__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.calendar__form input,
+.calendar__form select {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+.calendar__title {
+  flex: 1;
+  min-width: 200px;
+}
+
+.calendar__form select {
+  text-transform: capitalize;
+}
+
+.calendar__form button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.calendar__section {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.calendar__past {
+  margin-top: 16px;
+  opacity: 0.6;
+}

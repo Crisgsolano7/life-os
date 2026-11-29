@@ -1,0 +1,80 @@
+.events__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.events__header h3 {
+  font-size: 15px;
+}
+
+.events__header a {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.events__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.events__empty {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+
+.event__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.event__dot--examen { background: #f87171; }
+.event__dot--entrega { background: #fbbf24; }
+.event__dot--salida { background: #4ade80; }
+.event__dot--personal { background: var(--accent); }
+
+.event__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event__title {
+  font-size: 14px;
+}
+
+.event__when {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.event__delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+}
+
+.event__delete:hover {
+  color: #f87171;
+}
