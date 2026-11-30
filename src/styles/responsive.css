@@ -1,0 +1,123 @@
+/* evita que el contenido desborde dentro del layout flex */
+.main {
+  min-width: 0;
+}
+
+/* en escritorio no se muestra */
+.topbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .topbar button {
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    padding: 4px;
+  }
+
+  .topbar__logo {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  /* la sidebar pasa a ser un cajón que se desliza desde la izquierda */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    z-index: 60;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  .sidebar--open {
+    transform: none;
+    visibility: visible;
+  }
+
+  .sidebar__close {
+    display: flex;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 50;
+  }
+
+  .main {
+    padding: 20px 16px;
+  }
+
+  /* grillas de una sola columna */
+  .home__grid,
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .notes__sidebar {
+    max-height: 320px;
+  }
+
+  .notes__editor {
+    min-height: 460px;
+  }
+
+  .habit,
+  .watch__item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tasks__form {
+    flex-wrap: wrap;
+  }
+
+  .tasks__form input {
+    min-width: 100%;
+  }
+
+  .cal__day {
+    min-height: 52px;
+    padding: 4px;
+  }
+
+  .search__overlay {
+    padding-top: 8vh;
+  }
+
+  .search__sub {
+    display: none;
+  }
+}
