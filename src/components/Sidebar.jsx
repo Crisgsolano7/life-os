@@ -6,6 +6,9 @@ import {
   Repeat,
   StickyNote,
   Clapperboard,
+  Search,
+  Target,
+  Settings,
 } from 'lucide-react'
 import './Sidebar.css'
 
@@ -16,12 +19,18 @@ const links = [
   { to: '/habitos', label: 'Hábitos', icon: Repeat },
   { to: '/notas', label: 'Notas', icon: StickyNote },
   { to: '/watchlist', label: 'Watchlist', icon: Clapperboard },
+  { to: '/objetivos', label: 'Objetivos', icon: Target },
 ]
 
-export default function Sidebar() {
+export default function Sidebar({onSearch}) {
   return (
     <aside className="sidebar">
       <h1 className="sidebar__logo">LIFE OS</h1>
+      <button className="sidebar__search" onClick={onSearch}>
+  <Search size={16} />
+  <span>Buscar</span>
+  <kbd>Ctrl K</kbd>
+</button>
       <nav>
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -37,6 +46,17 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <div className="sidebar__bottom">
+  <NavLink
+    to="/configuracion"
+    className={({ isActive }) =>
+      'sidebar__link' + (isActive ? ' sidebar__link--active' : '')
+    }
+  >
+    <Settings size={18} />
+    Configuración
+  </NavLink>
+</div>
     </aside>
   )
 }

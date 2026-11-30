@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import { addMonths, subMonths, format, parseISO } from 'date-fns'
+import { es } from 'date-fns/locale'
 import useEvents from '../hooks/useEvents'
 import EventRow from '../components/EventRow'
+import CalendarGrid from '../components/CalendarGrid'
 import { dateKey } from '../utils/streak'
 import '../components/EventRow.css'
 import './Calendar.css'
@@ -9,70 +12,91 @@ const CATEGORIES = ['examen', 'entrega', 'salida', 'personal']
 
 export default function Calendar() {
   const { events, addEvent, deleteEvent } = useEvents()
+  const [month, setMonth] = useState(new Date())
+  const [selectedKey, setSelectedKey] = useState(dateKey())
   const [title, setTitle] = useState('')
-  const [date, setDate] = useState(dateKey())
   const [time, setTime] = useState('')
   const [category, setCategory] = useState('personal')
+
+  const dayEvents = events.filter((e) => e.date === selectedKey)
+
+  function handleSelect(key) {
+    setSelectedKey(key)
+    setMonth(parseISO(key)) // si tocás un día del mes vecino, salta a ese mes
+  }
+
+  function handleToday() {
+    setMonth(new Date())
+    setSelectedKey(dateKey())
+  }
 
   function handleSubmit(e) {
     e.preventDefault()
     const clean = title.trim()
-    if (!clean || !date) return
-    addEvent({ title: clean, date, time, category })
+    if (!clean) return
+    addEvent({ title: clean, date: selectedKey, time, category })
     setTitle('')
     setTime('')
   }
 
-  const today = dateKey()
-  const upcoming = events.filter((e) => e.date >= today)
-  const past = events.filter((e) => e.date < today)
-
   return (
     <div>
       <h2>Calendario</h2>
-      <p className="calendar__subtitle">Tu agenda de eventos y fechas importantes.</p>
+      <p className="calendar__subtitle">
+        Elegí un día para ver sus eventos o agregar uno nuevo.
+      </p>
 
-      <form className="calendar__form" onSubmit={handleSubmit}>
-        <input
-          className="calendar__title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Nuevo evento..."
-        />
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        <button type="submit">Agregar</button>
-      </form>
+      <div className="calendar">
+        <section className="card">
+          <CalendarGrid
+            month={month}
+            events={events}
+            selectedKey={selectedKey}
+            onSelect={handleSelect}
+            onPrev={() => setMonth(subMonths(month, 1))}
+            onNext={() => setMonth(addMonths(month, 1))}
+            onToday={handleToday}
+          />
+        </section>
 
-      <section className="card">
-        <h3 className="calendar__section">Próximos</h3>
-        <ul className="events__list">
-          {upcoming.map((ev) => (
-            <EventRow key={ev.id} event={ev} onDelete={deleteEvent} />
-          ))}
-          {upcoming.length === 0 && (
-            <li className="events__empty">No tenés eventos próximos.</li>
-          )}
-        </ul>
-      </section>
+        <aside className="card calendar__panel">
+          <h3>
+            {format(parseISO(selectedKey), "EEEE d 'de' MMMM", { locale: es })}
+          </h3>
 
-      {past.length > 0 && (
-        <section className="card calendar__past">
-          <h3 className="calendar__section">Pasados</h3>
           <ul className="events__list">
-            {past.map((ev) => (
+            {dayEvents.map((ev) => (
               <EventRow key={ev.id} event={ev} onDelete={deleteEvent} />
             ))}
+            {dayEvents.length === 0 && (
+              <li className="events__empty">No hay eventos este día.</li>
+            )}
           </ul>
-        </section>
-      )}
+
+          <form className="calendar__form" onSubmit={handleSubmit}>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Nuevo evento..."
+            />
+            <div className="calendar__row">
+              <input
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+              />
+              <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <button type="submit">Agregar al día</button>
+          </form>
+        </aside>
+      </div>
     </div>
   )
 }

@@ -6,6 +6,8 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar__logo {
@@ -40,4 +42,36 @@
 .sidebar__link--active {
   background: var(--surface-2);
   color: var(--accent);
+}
+.sidebar__search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.sidebar__search:hover {
+  border-color: var(--accent);
+}
+
+.sidebar__search span {
+  flex: 1;
+  text-align: left;
+}
+
+.sidebar__search kbd {
+  font: inherit;
+  font-size: 11px;
+}
+.sidebar__bottom {
+  margin-top: auto;
 }

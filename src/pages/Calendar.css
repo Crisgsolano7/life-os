@@ -3,11 +3,24 @@
   margin-bottom: 24px;
 }
 
+.calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.calendar__panel h3 {
+  font-size: 15px;
+  text-transform: capitalize;
+  margin-bottom: 16px;
+}
+
 .calendar__form {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-top: 16px;
 }
 
 .calendar__form input,
@@ -22,13 +35,18 @@
   color-scheme: dark;
 }
 
-.calendar__title {
-  flex: 1;
-  min-width: 200px;
-}
-
 .calendar__form select {
   text-transform: capitalize;
+}
+
+.calendar__row {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar__row > * {
+  flex: 1;
+  min-width: 0;
 }
 
 .calendar__form button {
@@ -42,12 +60,8 @@
   cursor: pointer;
 }
 
-.calendar__section {
-  font-size: 15px;
-  margin-bottom: 16px;
-}
-
-.calendar__past {
-  margin-top: 16px;
-  opacity: 0.6;
+@media (max-width: 900px) {
+  .calendar {
+    grid-template-columns: 1fr;
+  }
 }

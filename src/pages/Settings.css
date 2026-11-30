@@ -1,0 +1,69 @@
+.settings {
+  max-width: 640px;
+}
+
+.settings__section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings__section h3 {
+  font-size: 15px;
+}
+
+.settings__section p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.settings__section input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings__actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.settings__actions button:hover {
+  border-color: var(--accent);
+}
+
+.settings__danger {
+  border-color: #5b2a2a;
+}
+
+.settings__actions .settings__delete {
+  color: #f87171;
+}
+
+.settings__actions .settings__delete:hover {
+  border-color: #f87171;
+}
+
+.settings__error {
+  color: #f87171 !important;
+}
