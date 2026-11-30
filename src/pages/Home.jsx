@@ -2,6 +2,8 @@ import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import TaskList from '../components/TaskList'
 import UpcomingEvents from '../components/UpcomingEvents'
+import ActiveProjects from '../components/ActiveProjects'
+import HabitsToday from '../components/HabitsToday'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -22,10 +24,12 @@ export default function Home() {
       <p style={{ color: 'var(--text-muted)', marginBottom: 24 }}>
         Un nuevo día para avanzar.
       </p>
-      <div className="home__grid">
-        <TaskList />
-        <UpcomingEvents />
-      </div>
+    <div className="home__grid">
+     <TaskList />
+     <UpcomingEvents />
+     <ActiveProjects />
+     <HabitsToday />
+    </div>
     </div>
   )
 }

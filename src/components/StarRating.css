@@ -1,0 +1,17 @@
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.stars__btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  padding: 2px;
+}
+
+.stars__btn--on {
+  color: #fbbf24;
+}

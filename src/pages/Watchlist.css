@@ -1,0 +1,105 @@
+.watch__subtitle {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.watch__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.watch__form input,
+.watch__form select,
+.watch__status {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.watch__form input {
+  flex: 1;
+  min-width: 200px;
+  text-transform: none;
+}
+
+.watch__form button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.watch__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.watch__tab {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.watch__tab--active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.watch__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.watch__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.watch__icon {
+  color: var(--text-muted);
+  display: flex;
+}
+
+.watch__title {
+  flex: 1;
+  font-size: 15px;
+}
+
+.watch__item--vista .watch__title {
+  color: var(--text-muted);
+}
+
+.watch__delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+}
+
+.watch__delete:hover {
+  color: #f87171;
+}

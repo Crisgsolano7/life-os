@@ -33,3 +33,67 @@ body {
   gap: 16px;
   align-items: start;
 }
+.widget__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.widget__header h3 {
+  font-size: 15px;
+}
+
+.widget__header a {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.widget__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.widget__empty {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+.widget__item-title {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.hrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.hrow--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.hrow__check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.hrow--done .hrow__check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
