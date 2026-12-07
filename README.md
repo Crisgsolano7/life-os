@@ -2,7 +2,7 @@
 
 > Tu sistema operativo personal: tareas, calendario, proyectos, objetivos, hábitos, notas y películas en una sola web, sin tener que abrir cinco apps distintas.
 
-🔗 **Demo online:** https://TU-LINK.vercel.app
+🔗 **Demo online:** https://life-os-phi-jet-66.vercel.app/
 
 ![Inicio](![alt text](image.png))
 
