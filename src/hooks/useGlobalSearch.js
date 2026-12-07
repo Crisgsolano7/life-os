@@ -1,4 +1,5 @@
-import useLocalStorage from './useLocalStorage'
+import useTasks from './useTasks'
+import useHabits from './useHabits'
 import useNotes from './useNotes'
 import useProjects from './useProjects'
 import useEvents from './useEvents'
@@ -10,8 +11,8 @@ const normalize = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 export default function useGlobalSearch(query) {
-  const [tasks] = useLocalStorage('life-os:tasks', [])
-  const [habits] = useLocalStorage('life-os:habits', [])
+  const { tasks } = useTasks()
+  const { habits } = useHabits()
   const { notes } = useNotes()
   const { projects } = useProjects()
   const { events } = useEvents()

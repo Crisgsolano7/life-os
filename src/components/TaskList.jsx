@@ -1,32 +1,21 @@
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
-import useLocalStorage from '../hooks/useLocalStorage'
+import useTasks from '../hooks/useTasks'
 import './TaskList.css'
 
 const ORDER = { alta: 0, media: 1, baja: 2 }
 
 export default function TaskList() {
-  const [tasks, setTasks] = useLocalStorage('life-os:tasks', [])
+  const { tasks, addTask, toggleTask, deleteTask } = useTasks()
   const [text, setText] = useState('')
   const [priority, setPriority] = useState('media')
 
-  function addTask(e) {
+  function handleSubmit(e) {
     e.preventDefault()
     const title = text.trim()
     if (!title) return
-    setTasks([
-      ...tasks,
-      { id: crypto.randomUUID(), title, priority, done: false },
-    ])
+    addTask({ title, priority })
     setText('')
-  }
-
-  function toggleTask(id) {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
-  }
-
-  function deleteTask(id) {
-    setTasks(tasks.filter((t) => t.id !== id))
   }
 
   const sorted = [...tasks].sort(
@@ -41,7 +30,7 @@ export default function TaskList() {
         <span className="tasks__count">{pending} pendientes</span>
       </header>
 
-      <form className="tasks__form" onSubmit={addTask}>
+      <form className="tasks__form" onSubmit={handleSubmit}>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}

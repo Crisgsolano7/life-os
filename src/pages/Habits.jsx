@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Flame, Trash2 } from 'lucide-react'
 import { format, subDays } from 'date-fns'
 import { es } from 'date-fns/locale'
-import useLocalStorage from '../hooks/useLocalStorage'
+import useHabits from '../hooks/useHabits'
 import { dateKey, getStreak } from '../utils/streak'
 import './Habits.css'
 
 export default function Habits() {
-  const [habits, setHabits] = useLocalStorage('life-os:habits', [])
+  const { habits, addHabit, toggleDay, deleteHabit } = useHabits()
   const [name, setName] = useState('')
 
   const todayKey = dateKey()
@@ -15,34 +15,12 @@ export default function Habits() {
   const last7 = Array.from({ length: 7 }, (_, i) => subDays(new Date(), 6 - i))
   const doneToday = habits.filter((h) => h.completedDates.includes(todayKey)).length
 
-  function addHabit(e) {
+  function handleSubmit(e) {
     e.preventDefault()
     const title = name.trim()
     if (!title) return
-    setHabits([
-      ...habits,
-      { id: crypto.randomUUID(), name: title, completedDates: [] },
-    ])
+    addHabit(title)
     setName('')
-  }
-
-  function toggleDay(id, key) {
-    setHabits(
-      habits.map((h) => {
-        if (h.id !== id) return h
-        const isDone = h.completedDates.includes(key)
-        return {
-          ...h,
-          completedDates: isDone
-            ? h.completedDates.filter((d) => d !== key)
-            : [...h.completedDates, key],
-        }
-      })
-    )
-  }
-
-  function deleteHabit(id) {
-    setHabits(habits.filter((h) => h.id !== id))
   }
 
   return (
@@ -54,7 +32,7 @@ export default function Habits() {
           : `Hoy completaste ${doneToday} de ${habits.length}.`}
       </p>
 
-      <form className="habits__form" onSubmit={addHabit}>
+      <form className="habits__form" onSubmit={handleSubmit}>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}

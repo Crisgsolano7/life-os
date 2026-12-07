@@ -11,6 +11,7 @@ import Habits from './pages/Habits'
 import Notes from './pages/Notes'
 import Watchlist from './pages/Watchlist'
 import Settings from './pages/Settings'
+import ApiStatus from './components/ApiStatus'
 
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
@@ -64,6 +65,7 @@ export default function App() {
       </main>
 
       {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
+<ApiStatus />
     </div>
   )
 }

@@ -21,8 +21,10 @@ export default function Notes() {
     return matchesQuery && matchesTag
   })
 
-  function handleAdd() {
-    setSelectedId(addNote())
+  // crear una nota ahora espera la respuesta del servidor
+  async function handleAdd() {
+    const note = await addNote()
+    if (note) setSelectedId(note.id)
   }
 
   function handleDelete(id) {

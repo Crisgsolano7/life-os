@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
-import useLocalStorage from '../hooks/useLocalStorage'
+import useHabits from '../hooks/useHabits'
 import { dateKey } from '../utils/streak'
 
 export default function HabitsToday() {
-  const [habits] = useLocalStorage('life-os:habits', [])
+  const { habits } = useHabits()
   const today = dateKey()
   const doneCount = habits.filter((h) => h.completedDates.includes(today)).length
 

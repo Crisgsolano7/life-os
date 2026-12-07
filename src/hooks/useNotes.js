@@ -1,34 +1,16 @@
-import useLocalStorage from './useLocalStorage'
+import useResource from './useResource'
 
 export default function useNotes() {
-  const [notes, setNotes] = useLocalStorage('life-os:notes', [])
+  const { items: notes, loading, add, update, remove } = useResource('notes', {
+    newestFirst: true,
+  })
 
-  // crea una nota vacía y devuelve su id para poder abrirla
-  function addNote() {
-    const note = {
-      id: crypto.randomUUID(),
-      title: '',
-      content: '',
-      tags: [],
-      updatedAt: new Date().toISOString(),
-    }
-    setNotes([note, ...notes])
-    return note.id
+  return {
+    notes,
+    loading,
+    addNote: () => add({}),
+    // las notas se guardan 600 ms después de que dejás de escribir
+    updateNote: (id, changes) => update(id, changes, { delay: 600 }),
+    deleteNote: remove,
   }
-
-  function updateNote(id, changes) {
-    setNotes(
-      notes.map((n) =>
-        n.id === id
-          ? { ...n, ...changes, updatedAt: new Date().toISOString() }
-          : n
-      )
-    )
-  }
-
-  function deleteNote(id) {
-    setNotes(notes.filter((n) => n.id !== id))
-  }
-
-  return { notes, addNote, updateNote, deleteNote }
 }
