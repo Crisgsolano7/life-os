@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
-import tasksRouter from './routes/tasks.js'
+import { createCrudRouter } from './crud.js'
+import { resources } from './resources.js'
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -14,7 +15,11 @@ app.use(
 app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))
-app.use('/api/tasks', tasksRouter)
+
+// una ruta /api/<recurso> por cada recurso descrito en resources.js
+for (const [name, fields] of Object.entries(resources)) {
+  app.use(`/api/${name}`, createCrudRouter({ table: name, fields }))
+}
 
 // ruta que no existe
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada' }))
